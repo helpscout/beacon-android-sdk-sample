@@ -1,5 +1,26 @@
 Change Log
 ==========
+Version 7.1.0 *(2026-12-01)*
+----------------------------
+
+### What's new?
+
+- **Scout**: AI Answers is now Scout. Open it with `BeaconScreens.SCOUT`. `BeaconScreens.AI_ANSWERS` still works, but it's deprecated and will be removed in the next major version.
+- Beacon's consumer ProGuard rules now apply only to Beacon's classes, so R8 can shrink the rest of the app.
+
+### Behavior changes
+
+- **Beacon Builder settings come first**: `setOverrideDocsEnabled`, `setOverrideMessagingEnabled`, `setOverrideChatEnabled` and the same options in `BeaconConfigOverrides`, including `customFieldsEnabled` in `ContactFormConfig`, can turn a feature off, but they no longer turn on a feature that is off in Beacon Builder. Apps that used `setOverrideChatEnabled(true)` to show chat on a Beacon with chat off won't show chat anymore.
+- **`docsEnabled()`, `messagingEnabled()` and `chatEnabled()` follow Beacon Builder again**, with the overrides on top. This is how 6.x worked.
+- **Logout clears the customer's Beacon data**: `Beacon.logout()` now also clears the customer's unsent message, prefilled contact form and Previous Conversations from the device. The data is cleared the next time Beacon loads. An active chat can't be continued from this device after a logout. Pass `true` for `endActiveChat` (`Beacon.logout(true)`) to end it the next time Beacon loads.
+
+### Bug fixes
+
+- Push notifications are now delivered on Beacons with Secure Mode.
+- Config overrides (for example `chatEnabled` or `color`), article suggestions and session data now apply every time Beacon opens, not only the first time.
+- Calling `identify()` right after `logout()` now keeps the new customer identified.
+- A switch to another Beacon ID and `Beacon.clear()` now remove only Beacon's own data, so the app's own WebView cookies, storage and cache are kept.
+
 Version 7.0.2 *(2026-03-24)*
 ----------------------------
 Bugfixes:
